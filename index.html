@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Reset Password</title>
+</head>
+<body>
+  <p>Reindirizzamento in corso...</p>
+
+  <script>
+    const hash = window.location.hash.substring(1);
+    const params = new URLSearchParams(hash);
+
+    const access_token = params.get("access_token");
+    const refresh_token = params.get("refresh_token");
+    const type = params.get("type");
+
+    if (type === "recovery" && access_token && refresh_token) {
+      const redirectUrl = new URL("https://bikedashboard-atfp6yy88aprjbqefxrbnb.streamlit.app");
+
+      redirectUrl.searchParams.set("access_token", access_token);
+      redirectUrl.searchParams.set("refresh_token", refresh_token);
+      redirectUrl.searchParams.set("type", "recovery");
+
+      window.location.href = redirectUrl.toString();
+    } else {
+      document.body.innerHTML = "Errore nel link di reset.";
+    }
+  </script>
+</body>
+</html>
